@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>match-day-drink-calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;--transition:180ms cubic-bezier(.16,1,.3,1);--font-body:'DM Sans',sans-serif;--font-mono:'DM Mono',monospace}
+:root,[data-theme="light"]{--bg:#f4f6f0;--surface:#f8f9f5;--surface-2:#fff;--surface-off:#eef0ea;--surface-dyn:#e6e9e0;--divider:#dde0d6;--border:#ced1c6;--text:#1e2418;--muted:#6a7060;--faint:#a8b09e;--inverse:#f8f9f5;--primary:#3a7d44;--primary-hover:#2d6235;--primary-hi:#c8deca;--accent:#e07b2a;--salt:#d4920a;--salt-hi:#f5e6c2;--info:#2e6a8e;--info-hi:#c4d8e8;--shadow-sm:0 1px 2px rgba(20,30,15,.07);--shadow-md:0 4px 12px rgba(20,30,15,.09);--shadow-lg:0 12px 32px rgba(20,30,15,.13)}
+[data-theme="dark"]{--bg:#141710;--surface:#191c14;--surface-2:#1e2218;--surface-off:#1c1f16;--surface-dyn:#252920;--divider:#2a2e22;--border:#363b2a;--text:#d0d8c4;--muted:#7a8470;--faint:#525a49;--inverse:#191c14;--primary:#5fa86a;--primary-hover:#4a9255;--primary-hi:#283320;--accent:#f5a050;--salt:#e8b840;--salt-hi:#3a3010;--info:#5d9abf;--info-hi:#1e3040;--shadow-sm:0 1px 2px rgba(0,0,0,.25);--shadow-md:0 4px 12px rgba(0,0,0,.35);--shadow-lg:0 12px 32px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);color:var(--text);background:var(--bg);line-height:1.6}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none}img,svg{display:block;max-width:100%}:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:var(--radius-sm)}
+.header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);padding:var(--space-3) var(--space-6);display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm)}
+.logo{display:flex;align-items:center;gap:var(--space-3)}.logo-text{font-weight:700;letter-spacing:-.02em}.logo-text span{color:var(--primary)}.theme-toggle{width:36px;height:36px;border-radius:var(--radius-full);display:grid;place-items:center;color:var(--muted)}.theme-toggle:hover{background:var(--surface-off);color:var(--text)}
+.page{max-width:920px;margin:0 auto;padding:var(--space-8) var(--space-4) var(--space-16)}.hero{text-align:center;margin-bottom:var(--space-6)}.hero h1{font-size:var(--text-xl);letter-spacing:-.03em;margin-bottom:var(--space-2)}.hero p{font-size:var(--text-sm);color:var(--muted);max-width:60ch;margin:0 auto}
+.tabbar{display:flex;gap:var(--space-2);background:var(--surface-off);padding:var(--space-1);border-radius:var(--radius-xl);margin-bottom:var(--space-6)}.tab{flex:1;padding:var(--space-2) var(--space-4);border-radius:calc(var(--radius-xl) - var(--space-1));font-size:var(--text-sm);font-weight:500;color:var(--muted)}.tab.active{background:var(--surface-2);color:var(--text);box-shadow:var(--shadow-md)}.tab.salt.active{color:var(--salt)}.panel{display:none}.panel.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-sm);margin-bottom:var(--space-5)}.card-title{font-size:var(--text-sm);font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-5);display:flex;align-items:center;gap:var(--space-2)}
+.input-grid{display:grid;gap:var(--space-5);grid-template-columns:1fr 1fr}@media(max-width:700px){.input-grid{grid-template-columns:1fr}}.field{display:flex;flex-direction:column;gap:var(--space-2)}.field label{font-size:var(--text-sm);font-weight:500;color:var(--muted)}.field label span{font-weight:400;color:var(--faint)}
+.slider-row{display:flex;align-items:center;gap:var(--space-3)}.slider-val{font-family:var(--font-mono);font-size:var(--text-base);font-weight:500;background:var(--surface-off);border-radius:var(--radius-md);padding:var(--space-1) var(--space-3);min-width:76px;text-align:center;color:var(--primary)}.slider-val.salt{color:var(--salt)}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:6px;background:var(--surface-dyn);border-radius:var(--radius-full)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--primary);box-shadow:var(--shadow-sm)}input[type=range].salt-range::-webkit-slider-thumb{background:var(--salt)}
+select{width:100%;padding:var(--space-3) var(--space-4);background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.pill-note{margin-top:var(--space-3);background:var(--surface-off);border-radius:var(--radius-lg);padding:var(--space-3) var(--space-4);font-size:var(--text-xs);color:var(--muted)}
+.dose-grid{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}.dose{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5);display:flex;flex-direction:column;gap:var(--space-2)}.dose.highlight-water{background:var(--primary-hi);border-color:var(--primary)}.dose.highlight-salt{background:var(--salt-hi);border-color:var(--salt)}.dose-name{font-size:var(--text-sm);font-weight:600}.dose-amount{font-family:var(--font-mono);font-size:var(--text-lg);font-weight:500;color:var(--primary)}.dose-amount.salt{color:var(--salt)}.dose-note{font-size:var(--text-xs);color:var(--muted)}
+.nutrition{margin-top:var(--space-6)}.nut-row{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-3)}.nut-name{font-size:var(--text-sm);min-width:116px}.nut-bar-wrap{flex:1;height:8px;background:var(--surface-dyn);border-radius:var(--radius-full);overflow:hidden}.nut-bar{height:100%;border-radius:var(--radius-full)}.nut-val{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--muted);min-width:78px;text-align:right}
+.timeline{display:flex;align-items:flex-start;overflow-x:auto;padding:var(--space-4) 0}.step{display:flex;flex-direction:column;align-items:center;flex:1;min-width:92px;position:relative}.step:not(:last-child)::after{content:'';position:absolute;top:15px;left:50%;right:-50%;height:2px;background:var(--divider)}.dot{width:30px;height:30px;border-radius:50%;background:var(--surface-off);border:2px solid var(--border);display:grid;place-items:center;position:relative;z-index:1}.step.active .dot{background:var(--primary);border-color:var(--primary);color:#fff}.time{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--muted);margin-top:var(--space-2);text-align:center}.label{font-size:var(--text-xs);text-align:center;max-width:86px}
+.split-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:var(--space-4);margin-top:var(--space-5)}.mini{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-4)}.mini.salt{background:var(--salt-hi);border-color:var(--salt)}.mini h4{font-size:var(--text-sm);margin-bottom:var(--space-2)}.mini .big{font-family:var(--font-mono);font-size:var(--text-lg);font-weight:600;color:var(--primary);margin-bottom:var(--space-2)}.mini.salt .big{color:var(--salt)}.mini p{font-size:var(--text-xs);color:var(--muted)}
+.benefit-list{display:flex;flex-direction:column;gap:var(--space-3)}.benefit{display:grid;grid-template-columns:auto 1fr;gap:var(--space-3) var(--space-4);padding:var(--space-4);background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);cursor:pointer}.benefit-short{font-size:var(--text-sm);color:var(--muted);margin-top:var(--space-1)}.benefit-detail{grid-column:2;font-size:var(--text-sm);color:var(--muted);display:none}.benefit.open .benefit-detail{display:block}.tag{font-size:var(--text-xs);padding:2px var(--space-2);border-radius:var(--radius-full);background:var(--primary-hi);color:var(--primary)}.tag.salt{background:var(--salt-hi);color:var(--salt)}
+.recipe{background:var(--surface-off);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5);font-family:var(--font-mono);font-size:var(--text-xs);white-space:pre-line;color:var(--muted)}.btn-row{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-4)}.btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-5);border-radius:var(--radius-lg);font-size:var(--text-sm);font-weight:500}.btn-primary{background:var(--primary);color:#fff}.btn-ghost{border:1px solid var(--border);color:var(--muted)}.btn-ghost:hover{background:var(--surface-off);color:var(--text)}
+.callout{background:var(--salt-hi);border:1px solid var(--salt);border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5);margin-bottom:var(--space-5);font-size:var(--text-sm);color:var(--muted)}.result-hero{background:var(--salt-hi);border:1px solid var(--salt);border-radius:var(--radius-xl);padding:var(--space-5) var(--space-6);display:flex;gap:var(--space-5);align-items:center;margin-bottom:var(--space-5)}.result-num{font-family:var(--font-mono);font-size:clamp(2rem,5vw,3rem);font-weight:700;color:var(--salt)}.badge{display:inline-flex;gap:var(--space-2);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);background:var(--info-hi);color:var(--info);font-size:var(--text-xs);font-weight:500;margin-top:var(--space-2)}
+.toast{position:fixed;bottom:var(--space-6);left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--inverse);padding:var(--space-3) var(--space-5);border-radius:var(--radius-full);box-shadow:var(--shadow-lg);opacity:0;transition:all .35s ease;pointer-events:none}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.small{font-size:var(--text-xs);color:var(--muted)}
+.sweat-grid,.temp-grid{display:grid;gap:var(--space-3)}
+.sweat-grid{grid-template-columns:repeat(3,1fr)}
+.temp-grid{grid-template-columns:repeat(3,1fr)}
+.sweat-card,.temp-card{padding:var(--space-4);border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-2);text-align:center;transition:all var(--transition)}
+.sweat-card.active,.temp-card.active{border-color:var(--salt);background:var(--salt-hi);box-shadow:var(--shadow-sm)}
+.sweat-emoji{font-size:1.6rem;margin-bottom:var(--space-2)}
+.sweat-title{font-size:var(--text-sm);font-weight:700;margin-bottom:var(--space-1)}
+.temp-card{font-size:var(--text-sm);font-weight:700}
+.temp-card span{font-weight:400;color:var(--muted)}
+@media(max-width:700px){.sweat-grid,.temp-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="logo">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="Match Day Drink logo"><circle cx="16" cy="16" r="14" fill="var(--primary)" opacity=".15"/><circle cx="16" cy="16" r="10" stroke="var(--primary)" stroke-width="2"/><path d="M16 6 Q20 11 16 16 Q12 11 16 6Z" fill="var(--primary)"/><path d="M6 16 Q11 12 16 16 Q11 20 6 16Z" fill="var(--primary)" opacity=".6"/><path d="M26 16 Q21 12 16 16 Q21 20 26 16Z" fill="var(--primary)" opacity=".6"/><circle cx="16" cy="16" r="2.5" fill="var(--primary)"/></svg>
+    <div class="logo-text">Match Day <span>Drink</span></div>
+  </div>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">◐</button>
+</header>
+<main class="page">
+  <section class="hero">
+    <h1>Adjustable Match Day Drink Calculator</h1>
+    <p>Change body weight, position, sweat profile, and now bottle size. Ingredient amounts scale with drink volume so the per-litre ratio stays consistent, which is how sports drink formulation calculators typically work .</p>
+  </section>
+
+  <div class="tabbar" role="tablist">
+    <button class="tab active" data-tab="recipe">Recipe</button>
+    <button class="tab salt" data-tab="salt">🧂 Salt & Electrolytes</button>
+    <button class="tab" data-tab="benefits">Benefits</button>
+  </div>
+
+  <section class="panel active" id="panel-recipe">
+    <div class="card">
+      <div class="card-title">Your profile</div>
+      <div class="input-grid">
+        <div class="field">
+          <label for="weight">Body weight <span>(kg)</span></label>
+          <div class="slider-row"><input id="weight" type="range" min="50" max="120" value="75" step="1"><div class="slider-val" id="weightVal">75 kg</div></div>
+        </div>
+        <div class="field">
+          <label for="position">Playing position</label>
+          <select id="position">
+            <option value="gk">Goalkeeper</option><option value="cb">Centre Back</option><option value="fb">Full Back</option><option value="dm">Defensive Midfielder</option><option value="cm" selected>Centre Midfielder</option><option value="wm">Wide Midfielder / Winger</option><option value="st">Striker / Forward</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="volume">Drink volume <span>(ml)</span></label>
+          <div class="slider-row"><input id="volume" type="range" min="500" max="1500" value="1000" step="50"><div class="slider-val" id="volumeVal">1000 ml</div></div>
+          <div class="small">All ingredients scale to maintain the same concentration per litre .</div>
+        </div>
+        <div class="field">
+          <label>Estimated distance <span>(from position)</span></label>
+          <div class="slider-val" id="distVal">~10–12 km</div>
+          <div class="small" id="positionDesc">High-intensity, box-to-box covering with repeated sprints and sustained aerobic output.</div>
+        </div>
+      </div>
+      <div class="pill-note">The calculator now treats your recipe as a per-litre formula, then multiplies by your selected bottle size. That keeps carbohydrate and sodium concentration stable instead of just adding water .</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Your recipe</div>
+      <div class="dose-grid">
+        <div class="dose"><div class="dose-name">🌾 Maltodextrin</div><div class="dose-amount" id="doseMalto">30.0 g</div><div class="dose-note">Scaled by weight and bottle size.</div></div>
+        <div class="dose"><div class="dose-name">⚡ Beta-Alanine</div><div class="dose-amount" id="doseBA">1.6 g</div><div class="dose-note">Scaled with bottle size for recipe ratio.</div></div>
+        <div class="dose"><div class="dose-name">🌱 Chia seeds</div><div class="dose-amount" id="doseChia">5.0 g</div><div class="dose-note">Pre-soak before mixing.</div></div>
+        <div class="dose"><div class="dose-name">🟣 Beetroot powder</div><div class="dose-amount" id="doseBeet">8.0 g</div><div class="dose-note">Position-adjusted, then volume-scaled.</div></div>
+        <div class="dose"><div class="dose-name">🍊 Orange concentrate</div><div class="dose-amount" id="doseOJ">20 ml</div><div class="dose-note">Flavour and a little fructose.</div></div>
+        <div class="dose highlight-salt"><div class="dose-name">🧂 Salt (NaCl)</div><div class="dose-amount salt" id="doseSalt">0.61 g</div><div class="dose-note">Matches your sweat profile and volume.</div></div>
+        <div class="dose highlight-water"><div class="dose-name">💧 Water</div><div class="dose-amount" id="doseWater">Top up to 1000 ml</div><div class="dose-note">Final bottle volume.</div></div>
+      </div>
+      <div class="nutrition">
+        <div class="nut-row"><div class="nut-name">Carbohydrates</div><div class="nut-bar-wrap"><div class="nut-bar" id="barCarbs" style="background:var(--primary);width:48%"></div></div><div class="nut-val" id="valCarbs">30 g</div></div>
+        <div class="nut-row"><div class="nut-name">Sodium</div><div class="nut-bar-wrap"><div class="nut-bar" id="barSodium" style="background:var(--salt);width:40%"></div></div><div class="nut-val" id="valSodium">248 mg</div></div>
+        <div class="nut-row"><div class="nut-name">Nitrate est.</div><div class="nut-bar-wrap"><div class="nut-bar" id="barNitrate" style="background:var(--accent);width:40%"></div></div><div class="nut-val" id="valNitrate">400 mg</div></div>
+        <div class="nut-row"><div class="nut-name">Calories</div><div class="nut-bar-wrap"><div class="nut-bar" id="barCalories" style="background:var(--info);width:40%"></div></div><div class="nut-val" id="valCalories">130 kcal</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Preparation & timing guide</div>
+      <div class="timeline">
+        <div class="step"><div class="dot">🌙</div><div class="time">Night before</div><div class="label">Soak chia seeds</div></div>
+        <div class="step active"><div class="dot">☀️</div><div class="time">3h before</div><div class="label">Mix beetroot + orange</div></div>
+        <div class="step active"><div class="dot">⚡</div><div class="time">90 min</div><div class="label">Add malto + beta-alanine + salt</div></div>
+        <div class="step active"><div class="dot">🥤</div><div class="time">60 min</div><div class="label">Top up and start drinking</div></div>
+        <div class="step active"><div class="dot">🍋</div><div class="time">Half-time</div><div class="label">Main drinking window</div></div>
+      </div>
+      <div class="split-grid">
+        <div class="mini"><h4>Pre-match</h4><div class="big" id="preMatchSplit">250–300 ml</div><p>Sip from 60 to 30 minutes before kick-off. This scales with bottle size so larger bottles split into larger servings.</p></div>
+        <div class="mini"><h4>During first half</h4><div class="big" id="firstHalfSplit">150–200 ml</div><p>Use stoppages and breaks. Don’t wait until you feel thirsty.</p></div>
+        <div class="mini salt"><h4>Half-time</h4><div class="big" id="halfTimeSplit">400–500 ml</div><p>Your biggest intake window. Aim for roughly half the remaining drink.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Personalised recipe</div>
+      <div class="recipe" id="recipeText"></div>
+      <div class="btn-row"><button class="btn btn-primary" id="copyBtn">Copy recipe</button><button class="btn btn-ghost" id="printBtn">Print</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-salt">
+    <div class="callout"><strong>Salt is useful here.</strong> Sodium in sports drinks commonly sits around 400–1100 mg per litre, with lower needs for lighter sweaters and higher needs for hot conditions or salty sweaters . This tab adjusts salt per litre and then scales it to your chosen bottle volume .</div>
+    <div class="card">
+      <div class="card-title">Step 1 — Your sweat profile</div>
+      <p class="small" style="margin-bottom:var(--space-4);font-size:var(--text-sm);">How salty is your sweat? Check your kit after a match — white residue on dark clothing is a strong sign of high sodium loss.</p>
+      <div class="sweat-grid">
+        <button class="sweat-card" data-sweat-card="low" type="button">
+          <div class="sweat-emoji">💦</div>
+          <div class="sweat-title">Light sweater</div>
+          <div class="small">Little visible residue</div>
+        </button>
+        <button class="sweat-card active" data-sweat-card="medium" type="button">
+          <div class="sweat-emoji">😅</div>
+          <div class="sweat-title">Moderate sweater</div>
+          <div class="small">Some white marks</div>
+        </button>
+        <button class="sweat-card" data-sweat-card="high" type="button">
+          <div class="sweat-emoji">🧂</div>
+          <div class="sweat-title">Heavy / salty sweater</div>
+          <div class="small">Clear white crust on kit</div>
+        </button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Step 2 — Playing conditions</div>
+      <div class="input-grid">
+        <div class="field">
+          <label>Temperature</label>
+          <div class="temp-grid">
+            <button class="temp-card active" data-temp-card="cool" type="button">❄️ Cool<br><span>(&lt;18°C)</span></button>
+            <button class="temp-card" data-temp-card="warm" type="button">☀️ Warm<br><span>(18–25°C)</span></button>
+            <button class="temp-card" data-temp-card="hot" type="button">🔥 Hot<br><span>(&gt;25°C)</span></button>
+          </div>
+        </div>
+        <div class="field"><label for="duration">Match duration</label><select id="duration"><option value="60">Training / 60 min</option><option value="90" selected>Full match / 90 min</option><option value="120">Extra time / 120 min</option></select></div>
+        <div class="field"><label>Body weight (carried from Recipe tab)</label><div class="slider-val" id="saltWeightReadout">75 kg</div><div class="small">Adjust on the Recipe tab to update here.</div></div>
+        <div class="field"><label>Drink volume</label><div class="slider-val salt" id="saltVolumeReadout">1000 ml</div><div class="small">Inherited from Recipe tab.</div></div>
+      </div>
+    </div>
+    <div class="result-hero"><div><div class="result-num" id="saltHero">0.61 g</div><div class="small">table salt in this bottle</div></div><div><div><strong id="saltHeadline">Recommended for your drink volume</strong></div><div class="small" id="saltSub">About 248 mg sodium total in this bottle.</div><div class="badge" id="saltBadge">Optimal hydration range</div></div></div>
+    <div class="card">
+      <div class="card-title">Sodium breakdown</div>
+      <div class="nut-row"><div class="nut-name">Salt added</div><div class="nut-bar-wrap"><div class="nut-bar" id="barSaltOnly" style="background:var(--salt);width:35%"></div></div><div class="nut-val" id="valSaltOnly">240 mg</div></div>
+      <div class="nut-row"><div class="nut-name">Orange</div><div class="nut-bar-wrap"><div class="nut-bar" style="background:var(--accent);width:3%"></div></div><div class="nut-val" id="valOrangeNa">8 mg</div></div>
+      <div class="nut-row"><div class="nut-name">Total bottle</div><div class="nut-bar-wrap"><div class="nut-bar" id="barSaltTotal" style="background:var(--primary);width:38%"></div></div><div class="nut-val" id="valSaltTotal">248 mg</div></div>
+      <div class="pill-note">Average sweat sodium loss is often around 1150 mg per litre, though there is a wide range; some athletes may only need 400–500 mg/L in-drink, while salty sweaters may benefit from 800–900 mg/L .</div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-benefits">
+    <div class="card">
+      <div class="card-title">Ingredient benefits</div>
+      <div class="benefit-list">
+        <div class="benefit"><div>🌾</div><div><div><strong>Maltodextrin</strong> <span class="tag">Energy</span></div><div class="benefit-short">Fast carbohydrate support during long, intense matches.</div><div class="benefit-detail">Sports drinks are commonly formulated around about 4–8 g carbohydrate per 100 ml, or roughly 60 g per litre for isotonic use, because concentration matters for both fuel delivery and fluid absorption .</div></div></div>
+        <div class="benefit"><div>⚡</div><div><div><strong>Beta-Alanine</strong> <span class="tag">Buffering</span></div><div class="benefit-short">Supports repeated hard efforts by helping buffer acidity.</div><div class="benefit-detail">This ingredient is included as part of your custom recipe ratio, though the biggest benefit comes from regular daily use over time rather than only on match day.</div></div></div>
+        <div class="benefit"><div>🌱</div><div><div><strong>Chia seeds</strong> <span class="tag">Texture</span></div><div class="benefit-short">Adds a slow-gel texture and small amount of fibre/fat.</div><div class="benefit-detail">Keep the amount modest so the drink remains easy to tolerate and simple to drink quickly.</div></div></div>
+        <div class="benefit"><div>🟣</div><div><div><strong>Beetroot powder</strong> <span class="tag">Nitrate</span></div><div class="benefit-short">Dietary nitrate may help exercise efficiency.</div><div class="benefit-detail">This is position-adjusted first, then scaled with bottle size so concentration stays stable across different drink volumes.</div></div></div>
+        <div class="benefit"><div>🍊</div><div><div><strong>Orange concentrate</strong> <span class="tag">Flavour</span></div><div class="benefit-short">Makes the drink more palatable and adds a small amount of carbohydrate.</div><div class="benefit-detail">Palatability matters because sodium helps stimulate thirst and better-tasting drinks are usually easier to finish consistently .</div></div></div>
+        <div class="benefit"><div>🧂</div><div><div><strong>Salt</strong> <span class="tag salt">Electrolyte</span></div><div class="benefit-short">Supports thirst, fluid retention, and sodium replacement.</div><div class="benefit-detail">A practical in-drink sodium target is commonly 400–1100 mg/L depending on sweat loss and conditions, with higher values useful for salty sweaters and hot sessions .</div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast">Copied</div>
+<script>
+const state = { weight:75, position:'cm', volume:1000, sweat:'medium', temp:'cool', duration:90 };
+const posData = {
+  gk:{dist:'~5–6 km',desc:'Low continuous running. Explosive short bursts. Minimal aerobic demand.',beet:5},
+  cb:{dist:'~8–9 km',desc:'Moderate distance and lower sprint frequency.',beet:5},
+  fb:{dist:'~10–11 km',desc:'High up-and-down running and overlapping support.',beet:6},
+  dm:{dist:'~10–11 km',desc:'Covering space behind the ball and screening lanes.',beet:6},
+  cm:{dist:'~10–12 km',desc:'High-intensity, box-to-box covering with repeated sprints and sustained aerobic output.',beet:8},
+  wm:{dist:'~11–13 km',desc:'Highest distance role with repeated wide sprints.',beet:8},
+  st:{dist:'~9–11 km',desc:'Explosive pressing and short sprint actions.',beet:6}
+};
+const sodiumTargets = {
+  low:{cool:300,warm:400,hot:500},
+  medium:{cool:400,warm:550,hot:700},
+  high:{cool:600,warm:800,hot:900}
+};
+const $ = s => document.querySelector(s);
+const fmt = (n,d=1) => Number(n).toFixed(d);
+function saltGramsFromSodiumMg(mg){ return mg/393; }
+function volFactor(){ return state.volume/1000; }
+function getMix(){
+  const vf = volFactor();
+  const baseMalto = state.weight * 0.4;
+  const baseBA = state.weight < 60 ? 1.2 : state.weight <= 85 ? 1.6 : 2.0;
+  const baseChia = 5;
+  const baseBeet = posData[state.position].beet;
+  const baseOJ = 20;
+  const targetPerL = sodiumTargets[state.sweat][state.temp];
+  const durationFactor = state.duration===60 ? 0.7 : state.duration===120 ? 1.3 : 1.0;
+  const sodiumFromSalt = Math.round(targetPerL * durationFactor * vf / 10) * 10;
+  const saltG = saltGramsFromSodiumMg(sodiumFromSalt);
+  const ojMl = baseOJ * vf;
+  const orangeSodium = Math.round((8/20) * ojMl);
+  const malto = baseMalto * vf;
+  const ba = baseBA * vf;
+  const chia = baseChia * vf;
+  const beet = baseBeet * vf;
+  const carbs = malto * 0.95 + ojMl * 0.1;
+  const nitrate = beet * 50;
+  const calories = malto * 4 + ojMl * 0.4;
+  return { vf, malto, ba, chia, beet, ojMl, saltG, sodiumFromSalt, orangeSodium, sodiumTotal: sodiumFromSalt + orangeSodium, carbs, nitrate, calories };
+}
+function servingSplits(volume){
+  const pre = Math.round(volume * 0.28 / 10) * 10;
+  const first = Math.round(volume * 0.18 / 10) * 10;
+  const half = Math.round(volume * 0.45 / 10) * 10;
+  return { pre, first, half };
+}
+function update(){
+  const mix = getMix();
+  $('#weightVal').textContent = state.weight + ' kg';
+  $('#volumeVal').textContent = state.volume + ' ml';
+  $('#saltVolumeReadout').textContent = state.volume + ' ml';
+  $('#saltWeightReadout').textContent = state.weight + ' kg';
+  $('#distVal').textContent = posData[state.position].dist;
+  $('#positionDesc').textContent = posData[state.position].desc;
+
+  $('#doseMalto').textContent = fmt(mix.malto,1) + ' g';
+  $('#doseBA').textContent = fmt(mix.ba,1) + ' g';
+  $('#doseChia').textContent = fmt(mix.chia,1) + ' g';
+  $('#doseBeet').textContent = fmt(mix.beet,1) + ' g';
+  $('#doseOJ').textContent = Math.round(mix.ojMl) + ' ml';
+  $('#doseSalt').textContent = fmt(mix.saltG,2) + ' g';
+  $('#doseWater').textContent = 'Top up to ' + state.volume + ' ml';
+
+  $('#valCarbs').textContent = fmt(mix.carbs,1) + ' g';
+  $('#valSodium').textContent = Math.round(mix.sodiumTotal) + ' mg';
+  $('#valNitrate').textContent = Math.round(mix.nitrate) + ' mg';
+  $('#valCalories').textContent = Math.round(mix.calories) + ' kcal';
+  $('#barCarbs').style.width = Math.min(100,(mix.carbs/90)*100)+'%';
+  $('#barSodium').style.width = Math.min(100,(mix.sodiumTotal/1100)*100)+'%';
+  $('#barNitrate').style.width = Math.min(100,(mix.nitrate/600)*100)+'%';
+  $('#barCalories').style.width = Math.min(100,(mix.calories/350)*100)+'%';
+
+  const split = servingSplits(state.volume);
+  $('#preMatchSplit').textContent = split.pre + ' ml';
+  $('#firstHalfSplit').textContent = split.first + ' ml';
+  $('#halfTimeSplit').textContent = split.half + ' ml';
+
+  $('#saltHero').textContent = fmt(mix.saltG,2) + ' g';
+  $('#saltSub').textContent = 'About ' + Math.round(mix.sodiumTotal) + ' mg sodium total in this ' + state.volume + ' ml bottle.';
+  $('#valSaltOnly').textContent = Math.round(mix.sodiumFromSalt) + ' mg';
+  $('#valOrangeNa').textContent = Math.round(mix.orangeSodium) + ' mg';
+  $('#valSaltTotal').textContent = Math.round(mix.sodiumTotal) + ' mg';
+  $('#barSaltOnly').style.width = Math.min(100,(mix.sodiumFromSalt/1100)*100)+'%';
+  $('#barSaltTotal').style.width = Math.min(100,(mix.sodiumTotal/1100)*100)+'%';
+  $('#saltBadge').textContent = mix.sodiumTotal < 300 ? 'Below recommended range' : (mix.sodiumTotal <= 900 ? 'Optimal hydration range' : 'High-sodium profile');
+
+  const posName = $('#position').options[$('#position').selectedIndex].text;
+  $('#recipeText').textContent =
+`⚽ MATCH DAY DRINK — CUSTOM BOTTLE\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nProfile:  ${state.weight} kg | ${posName} | ${posData[state.position].dist}\nBottle:   ${state.volume} ml\nSweat:    ${state.sweat} | ${state.temp} | ${state.duration} min\n\nINGREDIENTS:\n  🌾 Maltodextrin      ${fmt(mix.malto,1)} g\n  ⚡ Beta-Alanine      ${fmt(mix.ba,1)} g\n  🌱 Chia Seeds        ${fmt(mix.chia,1)} g\n  🟣 Beetroot Powder   ${fmt(mix.beet,1)} g\n  🍊 Orange Conc.      ${Math.round(mix.ojMl)} ml\n  🧂 Salt (NaCl)       ${fmt(mix.saltG,2)} g\n  💧 Water             top up to ${state.volume} ml\n\nESTIMATED TOTALS:\n  Carbohydrates   ${fmt(mix.carbs,1)} g\n  Sodium          ${Math.round(mix.sodiumTotal)} mg\n  Nitrate         ${Math.round(mix.nitrate)} mg\n  Calories        ${Math.round(mix.calories)} kcal\n\nDRINKING SPLIT:\n  Pre-match       ${split.pre} ml\n  First half      ${split.first} ml\n  Half-time       ${split.half} ml\n\nMETHOD:\n  1. Soak chia seeds first\n  2. Mix beetroot + orange\n  3. Add maltodextrin, beta-alanine, and salt\n  4. Top up with water to final bottle volume\n  5. Start sipping about 60 min before kick-off`;
+}
+['weight','position','volume','duration'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',e=>{ state[id] = id==='weight'||id==='volume'||id==='duration' ? Number(e.target.value) : e.target.value; update(); });
+  document.getElementById(id).addEventListener('change',e=>{ state[id] = id==='weight'||id==='volume'||id==='duration' ? Number(e.target.value) : e.target.value; update(); });
+});
+document.querySelectorAll('[data-sweat-card]').forEach(btn=>btn.addEventListener('click',()=>{state.sweat=btn.dataset.sweatCard;document.querySelectorAll('[data-sweat-card]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');update();}));
+document.querySelectorAll('[data-temp-card]').forEach(btn=>btn.addEventListener('click',()=>{state.temp=btn.dataset.tempCard;document.querySelectorAll('[data-temp-card]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');update();}));
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById('panel-'+btn.dataset.tab).classList.add('active');}));
+document.querySelectorAll('.benefit').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('open')));
+document.getElementById('copyBtn').addEventListener('click',async()=>{await navigator.clipboard.writeText(document.getElementById('recipeText').textContent);const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+document.getElementById('themeToggle').addEventListener('click',()=>{const root=document.documentElement;root.setAttribute('data-theme',root.getAttribute('data-theme')==='dark'?'light':'dark')});
+if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark'); else document.documentElement.setAttribute('data-theme','light');
+update();
+</script>
+</body>
+</html>
